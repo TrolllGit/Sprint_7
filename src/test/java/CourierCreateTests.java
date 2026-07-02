@@ -22,9 +22,17 @@ public class CourierCreateTests {
 
     private final CourierApi courierApi = new CourierApi();
     private int courierId;
+    private Courier courier;
 
     @After
     public void tearDown(){
+        if (courier != null && courierId != 0) {
+            courierId = courierApi.loginCourier(new CourierAuth(courier.getLogin(), courier.getPassword()))
+                    .then()
+                    .statusCode(SC_OK)
+                    .extract()
+                    .path("id");
+        }
         if (courierId != 0){
             courierApi.deleteCourier(courierId);
         }
@@ -64,11 +72,6 @@ public class CourierCreateTests {
                 .statusCode(SC_CONFLICT)
                 .body("message", notNullValue());
 
-        courierId = courierApi.loginCourier(new CourierAuth(courier.getLogin(), courier.getPassword()))
-                .then()
-                .statusCode(SC_OK)
-                .extract()
-                .path("id");
     }
 
     @Test
