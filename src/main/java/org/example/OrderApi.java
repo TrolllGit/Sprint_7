@@ -2,7 +2,7 @@ package org.example;
 
 import io.qameta.allure.Step;
 import io.restassured.response.Response;
-import org.example.CreateOrderRequest;
+
 import static io.restassured.RestAssured.given;
 
 public class OrderApi {
@@ -15,6 +15,15 @@ public class OrderApi {
                 .header("Content-Type", "application/json")
                 .body(order)
                 .post("/api/v1/orders");
+    }
+
+    @Step("Отменить заказ")
+    public Response cancelOrder(int track){
+        return given()
+                .baseUri(BASE_URL)
+                .header("Content-Type", "application/json")
+                .body("{\"track\":" + track + "}")
+                .put("/api/v1/orders/cancel");
     }
 
     @Step("Получить список заказов")

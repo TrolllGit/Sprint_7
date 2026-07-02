@@ -2,8 +2,6 @@ package org.example;
 
 import io.qameta.allure.Step;
 import io.restassured.response.Response;
-import org.example.Courier;
-import org.example.CourierAuth;
 
 import static io.restassured.RestAssured.given;
 
